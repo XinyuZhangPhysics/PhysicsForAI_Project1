@@ -1,39 +1,60 @@
-# PhysicsForAI Project 1 — public v1 reproducibility release
+# PhysicsForAI Project 1
 
-This repository contains the source code, fixed configurations, random seeds, asset identities, and compact reference outputs associated with the public v1 paper.
+This v1 repository provides analytic calculations, numerical replays, and model acquisition for the listed experiment families.
 
-## Layout
+Use Python 3.12 for the offline verifier and install `requirements-lock.txt`. From the candidate root:
 
-- `experiments/` — executable experiment code and experiment-local reproducibility metadata.
-- `analysis/` — standalone numerical analyses operating on saved experiment outputs.
-- `configs/` and `reference_implementation/` — shared configurations, compact replay code, and reusable implementations.
-- `evidence/` — compact paper-facing evidence and retained reference outputs.
-- `requirements-*.txt` — tested software requirements.
+```sh
+python -I -B verify.py --output /path/to/new/results
+```
 
-The paper-facing experiment-to-source index is `reference_implementation/docs/PAPER_RESULT_MAP.md`. The independent source-to-paper audit is `CODE_PAPER_PROTOCOL_AUDIT.md`.
+The command recalculates the numerical outputs and generates four figures. The output directory must be new. The input data contain derived numerical measurements and operator arrays. Model weights, token arrays and source corpora are external inputs.
 
-Controlled expert-formation experiments are grouped under `experiments/formation/`. The trained OLMoE mixed-curvature experiments are grouped under `experiments/nmix/` as peer experiments: `source_to_heldout`, `orientation`, `basis_resampling`, `document_resampling`, and `fixed_membership`. Native OLMoE longitudinal response is released as a compact replay under `evidence/native_longitudinal/`, with the clean operator implementation in `reference_implementation/src/moe_private_response/native_tomography.py`.
+The per-family notes specify the frozen inputs and each experiment's acquisition and verification commands.
 
-## Reproducibility convention
+The acquisition dispatcher keeps separate results by evidence mode.
 
-An experiment directory may contain:
+```sh
+python verify.py --output results
+python reproduce.py --experiment all --mode archive --output results
+python reproduce.py --experiment all --output results
+```
 
-- source code used for the measurement;
-- model/data revision identifiers and cryptographic hashes;
-- deterministic seeds and coordinate definitions;
-- compact sufficient statistics or reference outputs for checking an independent rerun;
-- a verifier that recomputes numerical quantities from saved artifacts.
+`verify.py` writes into `results/verification` and generates the four figures. The dispatcher writes into `results/reproduction`. An individual family can be selected with `--experiment`. To acquire one component of prediction, use `--experiment prediction --prediction-part` with `primary`, `bases`, `partitions`, or `fixed`. The four alternate bases include their small, hash-pinned float64 matrices. The seeded QR construction also checks their float32 controls. Repeating a command verifies prior result hashes, source and environment identity, and input hashes before reusing a completed stage. A failed or incomplete stage gets a new attempt directory. The command reports partial or failed stages with a nonzero exit status. Use `--no-resume` to explicitly repeat a finished stage.
 
-Local machine paths, model caches, raw third-party datasets, model weights, and runtime logs are not part of the repository.
+`--mode operator` is for the figures or arguments whose inputs are matrices or sufficient statistics. Cases that also require measured states use archive mode. Model mode records the acquisition boundary. Prediction captures the primary partition, four alternate expert-index bases and four alternate document partitions. It also records the original primary check separately from the resampling measurements. The transport collector integrates both sets of signed six-step trajectories before auditing the moving-reference contraction.
 
-The result map distinguishes three cases explicitly: model-facing source mapped in the repository, compact-output replay from frozen sufficient statistics, and provenance-only boundaries where an original execution dependency is not redistributed.
+## Model input paths
 
-## External assets
+Install the pinned dependencies in separate environments for the two models. The tested OLMoE evaluator uses PyTorch with Python 3.14 on Apple Silicon MPS. The tested SmolLM2 evaluator uses CPU and Python 3.12. Set `--olmoe-python` and `--smollm2-python` to those environments if they differ from the interpreter used for the dispatcher. The full software versions are recorded in each result.
 
-For the trained OLMoE mixed-curvature experiments, use `allenai/OLMoE-1B-7B-0924` at the checkpoint/revision specified in `experiments/nmix/common/config.json`. The 448-record bank itself is not redistributed; its SHA-256, size, domain composition, sequence rule, and deterministic source/held-out assignment are recorded in the same directory.
+- For OLMoE, provide `--olmoe-model`, and either `--olmoe-shards` with `--olmoe-tokenizer` or a previously generated `--olmoe-bank`. The selector verifies the ordered 448 rows and both token-window digests. `--feature-cache` can refer to a previously generated feature cache with matching verified bytes. An empty output cache triggers a model capture and binds its features to the model and selected bank. To read compressed shard prefixes, add `--olmoe-prefixes`. The materializer then checks the raw and normalized text for every selected record and both token-window hashes. Full-shard mode also checks each complete compressed file.
+- For SmolLM2, provide `--smollm2-model` and `--slimpajama`. Split and rate acquisition regenerate the leading spectrum from the source batch if `--smollm2-spectrum` is absent. A supplied or generated spectrum must match the frozen digest. The source batch is rebuilt from the corpus unless an exact `--smollm2-source` artifact is supplied.
+- The doubling collector regenerates the exact operator and runs the 31-state static scan before the 240 updates. To reuse the frozen assets, provide `--doubling-operator` and the pair `--doubling-qa` and `--doubling-seal`. The digests are in `src/acquisition/doubling/bindings.json`. The static scan, rate grid and basis resampling can each take tens of minutes or longer. Set `--rate-workers` to partition independent rate cells across CPU processes. Completed groups are hash-checked before reuse.
+- `--inputs-only` checks the complete local asset binding for the split, rate or doubling family without running its updates. Those receipts have the explicit `inputs_verified` status.
 
-Controlled formation and cross-model experiments use the model/data identities recorded in their experiment-local metadata. Third-party model and corpus bytes are not redistributed.
+The dispatcher verifies feature and asset bytes before loading. It never fetches model files during an acquisition. Use the publisher directories and revisions in the existing data bindings to fetch model weights and raw shards separately.
 
-## License
+For the short acquisition command, copy `reproduction.example.toml` to
+`reproduction.toml` and configure the required input paths. Use `--config` or
+`PAPER1_CONFIG` to select another configuration. Paths specified on the command
+line take precedence.
 
-See `LICENSE`.
+## Model numerical checks
+
+The offline verifier retains the frozen archive comparisons. In model mode the
+coupling and prediction collectors record that comparison independently and apply
+a model arithmetic check. The included budget was calibrated from the actual
+unreduced expert-gradient terms on the stated MPS software stack. Four native
+reduction orders were compared with a CPU float64 sum and the deterministic
+reduction. The model check propagates the budget through the Hessian whitening
+and prediction residuals and verifies the reported precision and ordering.
+
+Model arithmetic acceptance is calibrated for the runtime in
+`src/acquisition/olmoe/common/model_gate.json`. The per-run report records the
+scope, budget digest and numerical results.
+
+Run the calibration independently with `--experiment prediction --prediction-part
+calibration` and a verified feature cache. The collector records the individual
+error budgets in `bounds.npz`. Its `Hraw`, `responses` and `z` arrays
+supply the inputs to the model arithmetic check.

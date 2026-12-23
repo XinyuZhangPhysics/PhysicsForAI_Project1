@@ -1,0 +1,17 @@
+# Copy to reproduction.toml and set the paths for the families you plan to run.
+# Relative locations are resolved against the directory containing this file.
+[assets]
+# cache = "inputs/cache"
+# olmoe_model = "inputs/olmoe_model_snapshot"
+# olmoe_bank = "inputs/olmoe_bank.jsonl"
+# olmoe_shards = "inputs/olmoe_dataset_snapshot"
+# olmoe_tokenizer = "inputs/olmoe_tokenizer_snapshot"
+# olmoe_python = "env/olmoe/bin/python"
+# smollm2_model = "inputs/smollm2_model_snapshot"
+# smollm2_python = "env/smollm2/bin/python"
+# slimpajama = "inputs/slimpajama_dataset_snapshot"
+# smollm2_spectrum = "inputs/leading_spectrum.npz"
+# smollm2_source = "inputs/source_tokens.npy"
+# doubling_operator = "inputs/functional_operator.npz"
+# doubling_qa = "inputs/static_qa.json"
+# doubling_seal = "inputs/static_seal.json"

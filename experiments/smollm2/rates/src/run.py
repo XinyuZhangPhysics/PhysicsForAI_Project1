@@ -1,0 +1,49 @@
+from pathlib import Path
+import csv
+import json
+import os
+import numpy as np
+
+DATA = Path(__file__).resolve().parents[1] / 'data'
+
+from collections import defaultdict
+horizons = {-.24: (24,12,8), -.08: (72,32,20), .08: (72,28,20), .24: (24,12,8)}
+ratios = (.25,1,4)
+arms = defaultdict(list)
+if model_input := os.environ.get('PAPER1_RATE_TRAJECTORY'):
+    from pyarrow.parquet import read_table
+    rows_in = read_table(model_input, columns=['epsilon','r_eta','sign','update','A1','full_amplitude_ratio']).to_pylist()
+else:
+    with (DATA/'projected.csv').open() as file:
+        rows_in = list(csv.DictReader(file))
+for row in rows_in:
+    e = float(row['epsilon'])
+    if e in horizons:
+        arms[e,float(row['r_eta']),int(row['sign'])].append(row)
+critical, discrete, measured, within = [], [], [], []
+for e, windows in horizons.items():
+    for r, horizon in zip(ratios,windows):
+        slopes, maximum = [], []
+        for sign in (-1,1):
+            rows=sorted(arms[e,r,sign],key=lambda row:int(row['update']))
+            n=np.array([int(row['update']) for row in rows])
+            np.testing.assert_array_equal(n,np.arange(horizon+1))
+            slopes.append(np.polyfit(n,np.log([float(row['A1']) for row in rows]),1)[0])
+            maximum.append(max(float(row['full_amplitude_ratio']) for row in rows))
+        approx=e/(1-e)/(5+5/r)
+        exact=np.log(max(np.linalg.eigvals([[.8,.2],[.2*r,1-.2*r*(1-e)]])))
+        empirical=np.mean(slopes)
+        ok=max(maximum)<=1.4
+        assert np.sign(empirical)==np.sign(exact)
+        assert ok or (e==.24 and r==4 and min(maximum)>1.4)
+        print(e,r,horizon,exact,empirical,maximum,ok)
+        critical.append(approx)
+        discrete.append(exact)
+        measured.append(empirical)
+        within.append(ok)
+o=np.array(measured)
+def error(p, subset):
+    return 100*np.linalg.norm((np.array(p)-o)[subset])/np.linalg.norm(o[subset])
+assert sum(within)==11
+print('Relative L2 percentage errors:',error(critical,slice(None)),error(discrete,slice(None)),
+      error(discrete,np.array(within)))

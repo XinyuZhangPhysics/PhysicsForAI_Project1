@@ -1,0 +1,21 @@
+{
+  "budget_sha256": "e357a0f66a2dac528a32390264b4acb517bbe8260ff0b1123900d8aab090fd14",
+  "archive_h_sha256": "47c95676b667d13b27ae7d6409b34ce60386c5cf156d3febdadc38f4ae527bff",
+  "archive_prediction_sha256": "aac1a621c63f81198bde276cfd23fd2981ef5eebb4fb0e7cff93478a07c14f0e",
+  "matched_runtime": {
+    "macos": "27.0.1",
+    "machine": "arm64",
+    "torch": "2.14.0",
+    "transformers": "4.57.6",
+    "numpy": "2.5.3",
+    "safetensors": "0.8.0"
+  },
+  "precision_half_units": {
+    "coupling": 0.05,
+    "full": 5e-05,
+    "scalar": 5e-05
+  },
+  "coupling_display": "27.5",
+  "prediction_full_display": "10.35",
+  "prediction_scalar_display": "10.32"
+}

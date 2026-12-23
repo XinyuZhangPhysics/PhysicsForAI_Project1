@@ -1,0 +1,2 @@
+# Frozen numerical inputs are verified as complete byte streams.
+* -text

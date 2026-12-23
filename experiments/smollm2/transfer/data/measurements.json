@@ -1,0 +1,182 @@
+{
+  "targets": [
+    {
+      "bank": "0",
+      "top1_bilinear_ratio": "0.020629175460296304",
+      "Cv1_norm_ratio": "0.029803357422918324",
+      "CTu1_norm_ratio": "1.0112064704330856"
+    },
+    {
+      "bank": "1",
+      "top1_bilinear_ratio": "0.010374005999939885",
+      "Cv1_norm_ratio": "0.023864325794998135",
+      "CTu1_norm_ratio": "0.998179938244601"
+    },
+    {
+      "bank": "2",
+      "top1_bilinear_ratio": "0.023015828814663825",
+      "Cv1_norm_ratio": "0.029923068795331877",
+      "CTu1_norm_ratio": "0.9890261321242094"
+    },
+    {
+      "bank": "3",
+      "top1_bilinear_ratio": "0.0075520735771601455",
+      "Cv1_norm_ratio": "0.02149268519030898",
+      "CTu1_norm_ratio": "1.018025743609543"
+    },
+    {
+      "bank": "4",
+      "top1_bilinear_ratio": "0.025969552441763712",
+      "Cv1_norm_ratio": "0.03266369137539219",
+      "CTu1_norm_ratio": "0.9982340440327037"
+    },
+    {
+      "bank": "5",
+      "top1_bilinear_ratio": "0.01625339372674518",
+      "Cv1_norm_ratio": "0.027149622568510844",
+      "CTu1_norm_ratio": "0.981364773533095"
+    },
+    {
+      "bank": "6",
+      "top1_bilinear_ratio": "0.026407875672856636",
+      "Cv1_norm_ratio": "0.032187889464380885",
+      "CTu1_norm_ratio": "0.9971952658028793"
+    },
+    {
+      "bank": "7",
+      "top1_bilinear_ratio": "0.019378417036367095",
+      "Cv1_norm_ratio": "0.027277672554952136",
+      "CTu1_norm_ratio": "1.0295532345246494"
+    }
+  ],
+  "sides": [
+    {
+      "bank": "0",
+      "epsilon": "-0.08",
+      "g_obs": "-0.20355826723683185",
+      "observed_displacement_central": "0.0005780560845594314"
+    },
+    {
+      "bank": "0",
+      "epsilon": "0.08",
+      "g_obs": "-0.18755829224219747",
+      "observed_displacement_central": "0.000555758463992201"
+    },
+    {
+      "bank": "1",
+      "epsilon": "-0.08",
+      "g_obs": "-0.2056073298619173",
+      "observed_displacement_central": "0.0005796762954522357"
+    },
+    {
+      "bank": "1",
+      "epsilon": "0.08",
+      "g_obs": "-0.1896073183129695",
+      "observed_displacement_central": "0.0005569189830677151"
+    },
+    {
+      "bank": "2",
+      "epsilon": "-0.08",
+      "g_obs": "-0.20308141512785016",
+      "observed_displacement_central": "0.0005730700033204478"
+    },
+    {
+      "bank": "2",
+      "epsilon": "0.08",
+      "g_obs": "-0.18708144282743014",
+      "observed_displacement_central": "0.0005502940457742015"
+    },
+    {
+      "bank": "3",
+      "epsilon": "-0.08",
+      "g_obs": "-0.20617120304417855",
+      "observed_displacement_central": "0.0005843752022355968"
+    },
+    {
+      "bank": "3",
+      "epsilon": "0.08",
+      "g_obs": "-0.1901712009749667",
+      "observed_displacement_central": "0.0005620325160949306"
+    },
+    {
+      "bank": "4",
+      "epsilon": "-0.08",
+      "g_obs": "-0.20249116481344792",
+      "observed_displacement_central": "0.0005735914838670733"
+    },
+    {
+      "bank": "4",
+      "epsilon": "0.08",
+      "g_obs": "-0.1864912066933359",
+      "observed_displacement_central": "0.0005510745951072994"
+    },
+    {
+      "bank": "5",
+      "epsilon": "-0.08",
+      "g_obs": "-0.2044325433840099",
+      "observed_displacement_central": "0.0005743514166887211"
+    },
+    {
+      "bank": "5",
+      "epsilon": "0.08",
+      "g_obs": "-0.18843256743420622",
+      "observed_displacement_central": "0.000551295803398968"
+    },
+    {
+      "bank": "6",
+      "epsilon": "-0.08",
+      "g_obs": "-0.20240360163815024",
+      "observed_displacement_central": "0.0005732250071091113"
+    },
+    {
+      "bank": "6",
+      "epsilon": "0.08",
+      "g_obs": "-0.18640366251926996",
+      "observed_displacement_central": "0.0005506908729434148"
+    },
+    {
+      "bank": "7",
+      "epsilon": "-0.08",
+      "g_obs": "-0.2038082211820962",
+      "observed_displacement_central": "0.0005819193559811444"
+    },
+    {
+      "bank": "7",
+      "epsilon": "0.08",
+      "g_obs": "-0.18780823597794105",
+      "observed_displacement_central": "0.000560029835944143"
+    }
+  ],
+  "modes": [
+    {
+      "epsilon": -0.08,
+      "increment_matrix": [
+        [
+          -0.2,
+          0.2000000031410124
+        ],
+        [
+          0.2000000031410124,
+          -0.21600000000000003
+        ]
+      ],
+      "central_norm": 0.002338001559148927,
+      "raw_norm": 0.01792637795585391
+    },
+    {
+      "epsilon": 0.08,
+      "increment_matrix": [
+        [
+          -0.2,
+          0.2000000031410124
+        ],
+        [
+          0.2000000031410124,
+          -0.18400000000000002
+        ]
+      ],
+      "central_norm": 0.0023380015678288817,
+      "raw_norm": 0.017926378022406538
+    }
+  ]
+}

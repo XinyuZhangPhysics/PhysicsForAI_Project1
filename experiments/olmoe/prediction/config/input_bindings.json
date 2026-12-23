@@ -1,0 +1,21 @@
+{
+  "dataset": {
+    "dataset_repository": "allenai/OLMoE-mix-0924",
+    "dataset_revision": "efe872cfd4bcd7b9233fdb1f7289b3295f120f3a"
+  },
+  "tokenizer": {
+    "tokenizer_repository": "allenai/OLMoE-1B-7B-0924",
+    "tokenizer_revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+    "expected_sha256": {
+      "tokenizer.json": "a094266ac6c4982efba277bc251349a5a6d6ad37efb39a2a90f53d8be2a40a40",
+      "tokenizer_config.json": "78a839c7851f14f9fb30e664c2b46166dc0628f2900679e5ec160656f702edff",
+      "special_tokens_map.json": "b77491e270c6fcc5b2ecf22370f7318a6a18d3cabea09ba7bab92e9bf12656c2"
+    }
+  },
+  "model": {
+    "repository": "allenai/OLMoE-1B-7B-0924",
+    "revision": "b99743a400844e532bec7ce4575d97a3a39dcd4d"
+  },
+  "sequence_length": 96,
+  "total": 448
+}

@@ -1,0 +1,156 @@
+{
+  "bank_construction": {
+    "F0_array_sha256_expected": "b235df753d6f13ecee9f116bd0ee58714646eab454e807786542591f8ad8757a",
+    "F0_size": 32,
+    "continuation_permutation_seed": 2026103002,
+    "continuation_size": 256,
+    "continuation_start": 2112,
+    "continuation_stop": 2368,
+    "historical_prefix_size": 2112,
+    "selection": "rebuild first 2368 unique eligible documents in pinned train shard 0 using exactly first 256 tokenizer tokens; verify historical F0 as first 32 of the 2112-prefix; define a fresh continuation population as selected[2112:2368]; deterministically permute those 256 continuation sequences with numpy.default_rng(2026103002), then split into eight disjoint 32-sequence target banks",
+    "sequence_length": 256,
+    "strict_disjointness_from_historical_prefix": true,
+    "strict_pairwise_target_disjointness": true,
+    "target_count": 8,
+    "target_size": 32,
+    "total_selected": 2368
+  },
+  "dataset_revision": "b5f90f419b7489cdba26fdbc8c022fcb5562f968",
+  "dataset_shard_glob": "data/train-00000-*.parquet",
+  "dynamics": {
+    "amplitude_provenance": "same total raw/central amplitude as the historical aligned initialization and E6 q=1 generic initialization; not tuned for E6b",
+    "central_amplitude": 0.002338001544530506,
+    "delta": 2.3380015445305057e-15,
+    "epsilon": {
+      "source_stable": -0.08,
+      "source_unstable": 0.08
+    },
+    "eta_U": 11.757784614467004,
+    "eta_X": 11.757784614467004,
+    "eta_X_mu": 0.2,
+    "generic_diagnostic_seeds": [
+      2026102701,
+      2026102702,
+      2026102703,
+      2026102704,
+      2026102705,
+      2026102706,
+      2026102707,
+      2026102708
+    ],
+    "initialization": "for each source-side epsilon, use the normalized leading eigenvector e_plus of the 2x2 source increment map in the source top singular pair; evaluate exact sign pair +/-",
+    "lambda_rule": "lambda = mu*(1-epsilon)",
+    "raw_amplitude": 0.017926377843768725,
+    "source_mode_expected": {
+      "source_stable": {
+        "e_M": 0.7210991742988171,
+        "e_U": 0.6928318560989846,
+        "lambda_": 0.01837080768891016,
+        "sigma_plus": -0.007840063948851159
+      },
+      "source_unstable": {
+        "e_M": 0.6928318560989846,
+        "e_U": 0.7210991742988171,
+        "lambda_": 0.015649206549812358,
+        "sigma_plus": 0.008159936051148842
+      }
+    }
+  },
+  "expected_architecture": {
+    "hidden_size": 576,
+    "intermediate_size": 1536,
+    "num_hidden_layers": 30
+  },
+  "layer_zero_based": 20,
+  "model_revision": "28e66ca6931668447a3bac213f23d990ad3b0e2b",
+  "phases": {
+    "primary_banks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "primary_nonlinear_gradient_evaluations": 24,
+    "replication_banks": [
+      6,
+      7
+    ],
+    "replication_nonlinear_gradient_evaluations": 8,
+    "sides": [
+      "source_stable",
+      "source_unstable"
+    ],
+    "signs": [
+      -1,
+      1
+    ],
+    "target_operator_capture_banks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "total_nonlinear_bank_gradient_evaluations": 32
+  },
+  "primary_decision": {
+    "criteria": {
+      "C_source_lower95_ge_0p85": 0.85,
+      "E_source_upper95_le_0p30": 0.3,
+      "R_mix_upper95_le_0p75": 0.75,
+      "banks_with_R_mix_lt_1_at_least": 5,
+      "growth_sign_match_all_primary_bank_sides": true
+    },
+    "not_supported_label": "E6B_ALIGNED_SECTOR_TRANSFER_NOT_ESTABLISHED",
+    "partial_label": "E6B_ALIGNED_SECTOR_TRANSFER_PARTIAL_OR_UNRESOLVED",
+    "precedent": "retain E6 conservative transfer thresholds and add the pre-existing aligned-dynamics requirement that growth/decay sign be correct in every primary bank-side cell",
+    "supported_label": "E6B_ALIGNED_SECTOR_TRANSFER_SUPPORTED"
+  },
+  "primary_estimands": {
+    "C_source": "cosine(Delta_obs_odd,Delta_source)",
+    "E_diag": "||Delta_obs_odd-Delta_diag||_c/(||Delta_obs_odd||_c+delta)",
+    "E_growth": "|g_obs-sigma_plus|/(|sigma_plus|+delta)",
+    "E_signflip": "||Delta_obs_odd-Delta_signflip||_c/(||Delta_obs_odd||_c+delta)",
+    "E_source": "||Delta_obs_odd-Delta_source||_c/(||Delta_obs_odd||_c+delta)",
+    "R_mix": "E_source/(E_diag+delta)",
+    "aggregate": "median across six primary bank medians",
+    "bank_collapse": "median across the two fixed source-side cells within each bank after sign-pair reduction",
+    "bootstrap_resamples": 20000,
+    "bootstrap_seed": 2026103004,
+    "bootstrap_unit": "whole target bank; both source-side cells remain nested",
+    "g_obs": "<z0,Delta_obs_odd>/||z0||^2 in the raw Euclidean block metric; source prediction is the leading increment eigenvalue sigma_plus",
+    "interval": "percentile 95% whole-bank resampling stability interval",
+    "sign_pair_reduction": "for each bank x side, form odd-symmetrized observed displacement (Delta_plus-Delta_minus)/2; source/diag/sign-flip predictions use the + initial state; raw +/- rows are retained as a symmetry audit",
+    "source_pair_capture_fraction": "(||P_v1 DeltaX||^2+||P_u1 DeltaU||^2)/(||DeltaX||^2+||DeltaU||^2)"
+  },
+  "protocol_id": "Project1_E6b_AlignedSectorHeldOutTransfer_v1_2026-10-30",
+  "runtime": {
+    "backend": "CPU",
+    "deterministic_algorithms": true,
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "pandas": "3.1.0",
+    "pyarrow": "25.0.1",
+    "python_major_minor": "3.12",
+    "threads": 8,
+    "torch": "2.14.0",
+    "transformers": "5.17.0"
+  },
+  "source_operator": {
+    "bank": "F0",
+    "mu": 0.017010007119361258,
+    "rho1_expected": 0.017010007119361258,
+    "sign_convention": "C = -H_UX; linear update has +eta*C off diagonal",
+    "top1_max_iterations": 256,
+    "top1_power_seed": 2026103003,
+    "top1_recomputed_from_F0_before_target_outcomes": true,
+    "top1_relative_rho_tolerance_vs_expected": 0.0001,
+    "top1_singular_equation_residual_tolerance": 0.0002,
+    "top1_vector_tolerance": 1e-08
+  }
+}
