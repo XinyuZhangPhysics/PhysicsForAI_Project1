@@ -1,16 +1,25 @@
-# PhysicsForAI Project 1
+# Collective Modes of Expert Differentiation in Mixture-of-Experts Models
 
-This v1 repository provides analytic calculations, numerical replays, and model acquisition for the listed experiment families.
+Code and numerical data for Paper I. The [numerical supplement](https://github.com/XinyuZhangPhysics/PhysicsForAI_Project1/releases/tag/v1.1.0) and the scripts here reproduce Figures 1–7 and Table II. Table I summarizes the theoretical diagnostics.
 
-Use Python 3.12 for the offline verifier and install `requirements-lock.txt`. From the candidate root:
+## Reproduce the paper
+
+From the repository root, use Python 3.12 and fresh output directories. The first Python command retrieves the measurement archive from the release and verifies each input against the paper manifest. For offline use, pass `--archive /path/to/file.zip` to `paper/package.py` with the ZIP from the release assets.
 
 ```sh
-python -I -B verify.py --output /path/to/new/results
+python3.12 -m venv .venv
+.venv/bin/python -m pip install numpy==2.3.5 matplotlib==3.10.8
+.venv/bin/python -B paper/package.py
+.venv/bin/python -B supplement/verify.py results --plots
 ```
 
-The command recalculates the numerical outputs and generates four figures. The output directory must be new. The input data contain derived numerical measurements and operator arrays. Model weights, token arrays and source corpora are external inputs.
+The output includes seven figure PDFs, `table_II.csv`, rate fits, stability limits, and `check.log` with 75 diagnostics. See the [output guide](paper/replay/README.md) and [numerical protocols](paper/replay/PROTOCOLS.md) for the connection to the paper. Replay requires no pretrained weights or corpus files.
 
-The per-family notes specify the frozen inputs and each experiment's acquisition and verification commands.
+## Experiment families and model acquisition
+
+The repository also supports separate checks of twelve experiment families. Use Python 3.12 with `requirements-lock.txt` for these checks. The repository alone contains the inputs for Figures 1, 2, 3 and 6. The complete replay above uses the measured angular responses, spectral blocks and cross-batch Gram matrices from the release.
+
+The per-family notes describe input provenance and acquisition commands. Model weights, token arrays and source corpora are external inputs. For the transfer and angular measurements see the [acquisition instructions](paper/README.md) and [split solver](paper/REBUILD.md).
 
 The acquisition dispatcher keeps separate results by evidence mode.
 
@@ -20,7 +29,7 @@ python reproduce.py --experiment all --mode archive --output results
 python reproduce.py --experiment all --output results
 ```
 
-`verify.py` writes into `results/verification` and generates the four figures. The dispatcher writes into `results/reproduction`. An individual family can be selected with `--experiment`. To acquire one component of prediction, use `--experiment prediction --prediction-part` with `primary`, `bases`, `partitions`, or `fixed`. The four alternate bases include their small, hash-pinned float64 matrices. The seeded QR construction also checks their float32 controls. Repeating a command verifies prior result hashes, source and environment identity, and input hashes before reusing a completed stage. A failed or incomplete stage gets a new attempt directory. The command reports partial or failed stages with a nonzero exit status. Use `--no-resume` to explicitly repeat a finished stage.
+`verify.py` writes into `results/verification` and generates Figures 1, 2, 3 and 6. The dispatcher writes into `results/reproduction`. An individual family can be selected with `--experiment`. To acquire one component of prediction, use `--experiment prediction --prediction-part` with `primary`, `bases`, `partitions`, or `fixed`. The four alternate bases include their small, hash-pinned float64 matrices. The seeded QR construction also checks their float32 controls. Repeating a command verifies prior result hashes, source and environment identity, and input hashes before reusing a completed stage. A failed or incomplete stage gets a new attempt directory. The command reports partial or failed stages with a nonzero exit status. Use `--no-resume` to explicitly repeat a finished stage.
 
 `--mode operator` is for the figures or arguments whose inputs are matrices or sufficient statistics. Cases that also require measured states use archive mode. Model mode records the acquisition boundary. Prediction captures the primary partition, four alternate expert-index bases and four alternate document partitions. It also records the original primary check separately from the resampling measurements. The transport collector integrates both sets of signed six-step trajectories before auditing the moving-reference contraction.
 

@@ -26,6 +26,6 @@ for program in sorted((root/'experiments').glob('*/*/src/run.py')):
                        cwd=output, env=environment, stdout=log, stderr=subprocess.STDOUT, check=True)
     print(family, 'PASS')
 subprocess.run([sys.executable, '-I', '-B', str(root/'src/render.py'),
-                '--output', str(output/'figures'), '--transfer', str(output/'transfer.csv')],
+                '--output', str(output/'figures')],
                cwd=output, env=environment, check=True)
 assert len(list((output/'figures').glob('*.pdf')))==4

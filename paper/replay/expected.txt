@@ -1,0 +1,75 @@
+VII.B maximum relative Hessian change (%) 3.34
+G.1 minimum scaled time 0.23
+G.1 maximum scaled time 0.31
+V.C leading (%) 15.6
+V.C discrete (%) 0.205
+V.C inner maximum deficit (%) 0.75
+V.C outer minimum deficit (%) 4.70
+V.C outer maximum deficit (%) 5.92
+VI.A eps=-0.08 scale=1 output rate error (%) 0.287
+VI.A eps=-0.08 scale=0.5 output rate error (%) 0.0717
+VI.A eps=0.08 scale=1 output rate error (%) 0.490
+VI.A eps=0.08 scale=0.5 output rate error (%) 0.123
+VI.E transverse excess (%) 3.9
+VI.E longitudinal shortfall (%) 10.9
+VI.E ratio excess (%) 16.6
+G.4 positive pair shortfall (%) 13.7
+G.4 negative pair excess (%) 8.0
+G.4 quartic residual (%) 2.88
+G.4 quartic residual (%) 2.846
+VI.E maximum deviation (%) 2.731
+VI.E maximum deviation (%) 2.861
+VII.B largest kinetic stiffness at step 0 1.966
+VII.B largest kinetic stiffness at step 1 2.224
+VI.E spectral shortfall at 0.02 (%) 0.668521
+VI.E ratio excess at 0.08 (%) 16.594967
+G.4 beta_r at duplication 108.44
+G.4 beta_r from rotations at 0.02 107.71
+G.4 Ritz overlap at 0.02 0.9999521
+G.4 beta_r from rotations at 0.04 106.98
+G.4 Ritz overlap at 0.04 0.9998042
+G.4 beta_r from rotations at 0.08 105.51
+G.4 Ritz overlap at 0.08 0.9991738
+G.4 quartic shortfall at 0.02 (%) 0.68
+G.4 maximum relative change for angle pair 0 7.83e-07
+G.4 maximum relative change for angle pair 2 3.45e-06
+G.4 maximum relative discrepancy from derivative column 6 1.12e-06
+G.4 maximum relative discrepancy from derivative column 8 1.12e-06
+G.1 final vector difference 6.82e-08
+G.3 largest absolute leading expert overlap 0.0463
+V.D smallest required squared overlap 0.79853
+V.D smallest pair exclusion margin 0.59617
+V.D fixed router, least restricted coupling 1.02300
+V.D fixed expert, largest coupling 0.03405
+V.D negative offset, largest coupling 0.99899
+G.3 individual RMS response 1.046
+G.3 mean response 0.404
+G.2 fixed amplitude ratio 0.95916769
+V.D optimized amplitude ratio 0.95916630
+V.D maximum bound for 247 pooled subsets 0.864209
+V.D bound for all eight 0.640408
+Fig. 7 minimum one-step separation (%) 82.3
+Fig. 7 maximum one-step separation (%) 82.6
+Fig. 3 first positive crossing 0.443
+VII.B retained squared Frobenius norm (%) 99.4
+VII.B margin excess (%) 27.5
+VII.B full upper limit 2.061
+VII.B scalar upper limit 2.128
+VII.B trial stiffness 2.021
+VII.B full stiffness 2.022
+VII.B scalar stiffness 1.984
+F.4 minimum excess (%) 0.88
+F.4 maximum excess (%) 16.8
+VII.B frozen two-step projection 0.930
+VII.B ordered two-step projection 1.15
+VII.B median projection step 1 -0.962
+VII.B median projection step 2 1.15
+VII.B best separate error (%) 0.0025 17.0
+VII.B largest scalar error (%) 0.0025 2.02
+VII.B best separate error (%) 0.005 17.0
+VII.B largest scalar error (%) 0.005 2.12
+Fig. 5 controls with larger network-curvature norm 5
+G.1 maximum drop at threshold (%) 0.1011
+F reversed order, same projection 1.15
+F median tangent cosine after rotation 0.0026
+G.4 largest relative stationarity residual 7.67e-10
