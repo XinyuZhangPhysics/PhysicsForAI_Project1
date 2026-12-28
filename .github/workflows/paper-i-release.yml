@@ -1,129 +1,30 @@
-name: Publish Paper I numerical supplement
+name: Verify Paper I reproducibility
 on:
   push:
     branches: [main]
     paths: ['.github/workflows/paper-i-release.yml']
 permissions:
-  contents: write
+  contents: read
 jobs:
-  publish:
-    if: github.repository == 'XinyuZhangPhysics/PhysicsForAI_Project1' && github.event.before == 'b162c09734ce0a5ad2276d63f69aae64b909f5d4'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Verify and publish the v1.1.0 supplement
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
+      - name: Reproduce the published supplement
         run: |
-          python3 -I -B - <<'PY'
-          """Publish the verified numerical supplement to its cited GitHub release."""
-          import hashlib
-          import json
-          from pathlib import Path
-          import subprocess
-          import sys
-          import tempfile
-          
-          repo='XinyuZhangPhysics/PhysicsForAI_Project1'
-          tag='v1.1.0'
-          endpoint='repos/'+repo+'/releases/tags/'+tag
-          name='PaperI_Reproducibility.zip'
-          digest='d7a9ee7a77ad38818e0d303ac4641432ef8a214a8c943aa04ed145e3c91b4653'
-          archive_digest='3940ca009994f90aaa1e70b0ef75c872d480130227c383050e1ab1f528072afd'
-          title='PhysicsForAI Project 1 — reproducibility supplement v1.1.0'
-          notes="""Numerical supplement for *Collective Modes of Expert Differentiation in Mixture-of-Experts Models*.
-          
-          Download **PaperI_Reproducibility.zip** under **Assets**. The archive contains the numerical measurements, analysis scripts, and protocols for Figures 1–7 and Table II. Table I summarizes the theoretical diagnostics.
-          
-          ### Offline replay
-          
-          Extract the archive and run the following from the `supplement` directory with Python 3.12 and a fresh output directory.
-          
-          ```sh
           python3.12 -m venv .venv
-          .venv/bin/python -m pip install numpy==2.3.5 matplotlib==3.10.8
-          .venv/bin/python -B verify.py ../results --plots
-          ```
-          
-          The verifier checks input digests and 75 numerical diagnostics. It writes seven PDFs, `table_II.csv`, and the underlying numerical comparisons. After installation, replay requires no network connection, model weights, or corpus files.
-          
-          See [the output guide](https://github.com/XinyuZhangPhysics/PhysicsForAI_Project1/blob/main/paper/replay/README.md) for the mapping to the paper and [the repository](https://github.com/XinyuZhangPhysics/PhysicsForAI_Project1) for model acquisition.
-          
-          **SHA-256** for `PaperI_Reproducibility.zip`
-          
-          ```
-          d7a9ee7a77ad38818e0d303ac4641432ef8a214a8c943aa04ed145e3c91b4653
-          ```
-          """
-          
-          def require(condition,detail):
-              if not condition:
-                  raise SystemExit(detail)
-          
-          def gh(*args):
-              return subprocess.check_output(['gh',*map(str,args)])
-          def info():
-              record=json.loads(gh('api',endpoint))
-              require(record['id']==494857305 and record['tag_name']==tag and not record['draft'] and not record.get('immutable'),'Release identity or status changed')
-              assets=record['assets']
-              require(len(assets) in (1,2) and all((x['id']==929008435 and x['digest']=='sha256:'+archive_digest) or (x['name']==name and x['digest']=='sha256:'+digest) for x in assets),'Unexpected asset. No further changes.')
-              return record
-          def release(*args):
-              return gh('release',*args,'--repo',repo)
-          def confirm(record):
-              require(record['name']==title and record['body'].strip().replace('\r\n','\n')==notes.strip(),'Release notes mismatch')
-              require(any(x['name']==name and x['digest']=='sha256:'+digest for x in record['assets']),'Attachment mismatch')
-          
-          with tempfile.TemporaryDirectory() as tmp:
-              here=Path(tmp)
-              record=info()
-              require(record['updated_at']=='2026-12-23T16:09:45Z' or any(x['name']==name for x in record['assets']),'Release has been edited. Inspect before publishing.')
-              source=Path(__file__).resolve().parent/name
-              if not source.is_file():
-                  source=here/name
-                  release('download',tag,'--pattern','*.zip','--dir',here)
-                  zips=list(here.glob('*.zip'))
-                  if source not in zips:
-                      require(len(zips)==1 and hashlib.sha256(zips[0].read_bytes()).hexdigest()==archive_digest,'Unrecognized input.')
-                      builder=here/'paper'
-                      builder.mkdir()
-                      prefix='repos/'+repo+'/contents/paper/'
-                      commit='b162c09734ce0a5ad2276d63f69aae64b909f5d4'
-                      def fetch(path):
-                          target=builder/path
-                          target.parent.mkdir(exist_ok=True,parents=True)
-                          target.write_bytes(gh('api','-H','Accept: application/vnd.github.raw+json',prefix+path+'?ref='+commit))
-                      local=Path.cwd()/'paper'
-                      if (local/'package.py').is_file() and hashlib.sha256((local/'package.py').read_bytes()).hexdigest()=='cb51742f960ba3814249b42891f92a74a9a05ce6dcc9bcfa57ec6b6dd93a7ed5':
-                          builder=local
-                      else:
-                          for path in ["README.md","REBUILD.md","SHA256SUMS","package.py","replay/PROTOCOLS.md","replay/README.md","replay/SHA256SUMS","replay/expected.txt","replay/inputs/analytic.py","replay/inputs/angular.py","replay/inputs/check.py","replay/inputs/compare_release.py","replay/inputs/prototype.py","replay/inputs/rates.py","replay/inputs/render.py","replay/inputs/retention.py","replay/inputs/rotation.py","replay/inputs/spectra.py","replay/inputs/transfer.py","replay/replay.py"]:
-                              fetch(path)
-                      require(hashlib.sha256((builder/'package.py').read_bytes()).hexdigest()=='cb51742f960ba3814249b42891f92a74a9a05ce6dcc9bcfa57ec6b6dd93a7ed5','Builder mismatch')
-                      subprocess.run([sys.executable,'-I','-B',builder/'package.py','--archive',zips[0],'--output',here/'supplement','--zip',source],check=True)
-              require(hashlib.sha256(source.read_bytes()).hexdigest()==digest,'ZIP checksum mismatch')
-              if not any(x['name']==name for x in record['assets']):
-                  require(info()['updated_at']==record['updated_at'],'Concurrent release edit.')
-                  release('upload',tag,source)
-              check=here/'download'
-              release('download',tag,'--pattern',name,'--dir',check)
-              require(hashlib.sha256((check/name).read_bytes()).hexdigest()==digest,'Download checksum mismatch')
-              md=here/'notes.md'
-              md.write_text(notes,encoding='utf-8')
-              record=info()
-              if record['name']!=title or record['body'].strip()!=notes.strip():
-                  release('edit',tag,'--title',title,'--notes-file',md)
-              record=info()
-              confirm(record)
-              for asset in record['assets']:
-                  if asset['id']==929008435:
-                      gh('api','--method','DELETE','repos/'+repo+'/releases/assets/929008435')
-              record=info()
-              confirm(record)
-              require(len(record['assets'])==1,'Check release assets')
-              print(record['html_url'],name,digest)
-          PY
+          .venv/bin/python -m pip install -q numpy==2.3.5 matplotlib==3.10.8
+          .venv/bin/python -B paper/package.py --zip replay.zip
+          echo 'd7a9ee7a77ad38818e0d303ac4641432ef8a214a8c943aa04ed145e3c91b4653  replay.zip' | sha256sum -c
+          .venv/bin/python -B supplement/verify.py results --plots
+          test "$(find results -maxdepth 1 -name '*.pdf' | wc -l)" -eq 7
+          cat results/table_II.csv
+      - name: Check repository experiment families
+        if: always()
+        run: |
+          python3.12 -m venv families
+          families/bin/python -m pip install -q -r requirements-lock.txt
+          families/bin/python -I -B verify.py --output checks || { tail -n 10 checks/verification/*.txt; exit 1; }
