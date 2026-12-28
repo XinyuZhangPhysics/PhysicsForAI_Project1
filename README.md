@@ -4,7 +4,7 @@ Code and numerical data for Paper I. The [numerical supplement](https://github.c
 
 ## Reproduce the paper
 
-From the repository root, use Python 3.12 and fresh output directories. The first Python command retrieves the measurement archive from the release and verifies each input against the paper manifest. For offline use, pass `--archive /path/to/file.zip` to `paper/package.py` with the ZIP from the release assets.
+From the repository root, use Python 3.12 and fresh output directories. The packaging script downloads [PaperI_Reproducibility.zip](https://github.com/XinyuZhangPhysics/PhysicsForAI_Project1/releases/download/v1.1.0/PaperI_Reproducibility.zip), checks the archive digest and verifies each input against the paper manifest. For offline use, pass `--archive /path/to/PaperI_Reproducibility.zip` to `paper/package.py` with the ZIP from the release assets.
 
 ```sh
 python3.12 -m venv .venv
